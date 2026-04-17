@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Smile For You</title>
+
+<style>
+body{
+margin:0;
+font-family:system-ui;
+background:linear-gradient(180deg,#0f2027,#203a43,#2c5364);
+color:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+text-align:center;
+}
+
+/* card */
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(14px);
+padding:35px;
+border-radius:20px;
+max-width:520px;
+box-shadow:0 20px 50px rgba(0,0,0,.4);
+z-index:5;
+}
+
+/* stars */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.3}
+to{opacity:1}
+}
+
+/* shooting star */
+
+.shoot{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+box-shadow:0 0 10px white;
+animation:shoot 1.5s linear forwards;
+}
+
+@keyframes shoot{
+from{transform:translate(-10vw,-10vh)}
+to{transform:translate(100vw,100vh)}
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* petals */
+
+.petal{
+position:absolute;
+animation:fall 9s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+/* cursor heart */
+
+.cursor{
+position:absolute;
+pointer-events:none;
+animation:fade 1s forwards;
+}
+
+@keyframes fade{
+to{opacity:0;transform:translateY(-20px)}
+}
+
+/* buttons */
+
+button{
+padding:12px 26px;
+border:none;
+border-radius:30px;
+font-size:16px;
+margin-top:15px;
+cursor:pointer;
+background:#ff2e63;
+color:white;
+}
+
+/* envelope */
+
+.envelope{
+font-size:70px;
+cursor:pointer;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+/* cat */
+
+.cat{
+font-size:80px;
+animation:bounce 1.5s infinite;
+}
+
+/* ring animation */
+
+.ringScene{
+font-size:50px;
+animation:appear 1s ease;
+}
+
+@keyframes appear{
+from{opacity:0;transform:scale(.5)}
+to{opacity:1}
+}
+
+.music{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+color:black;
+padding:10px 14px;
+border-radius:30px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<h2>Hey 😊</h2>
+<p>I made something small for you.</p>
+
+<button onclick="scene1()">Show me</button>
+
+</div>
+
+<div class="music" onclick="music()">🎵 Music</div>
+
+<audio id="song" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9c6a8a51.mp3">
+</audio>
+
+<script>
+
+/* stars */
+
+for(let i=0;i<120;i++){
+let s=document.createElement("div")
+s.className="star"
+s.style.left=Math.random()*100+"vw"
+s.style.top=Math.random()*100+"vh"
+document.body.appendChild(s)
+}
+
+/* shooting star */
+
+setInterval(()=>{
+let s=document.createElement("div")
+s.className="shoot"
+document.body.appendChild(s)
+setTimeout(()=>s.remove(),1500)
+},7000)
+
+/* hearts */
+
+setInterval(()=>{
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="❤️"
+h.style.left=Math.random()*100+"vw"
+document.body.appendChild(h)
+setTimeout(()=>h.remove(),7000)
+},500)
+
+/* petals */
+
+setInterval(()=>{
+let p=document.createElement("div")
+p.className="petal"
+p.innerHTML="🌹"
+p.style.left=Math.random()*100+"vw"
+document.body.appendChild(p)
+setTimeout(()=>p.remove(),9000)
+},900)
+
+/* cursor hearts */
+
+document.addEventListener("mousemove",e=>{
+let h=document.createElement("div")
+h.className="cursor"
+h.innerHTML="💗"
+h.style.left=e.pageX+"px"
+h.style.top=e.pageY+"px"
+document.body.appendChild(h)
+setTimeout(()=>h.remove(),1000)
+})
+
+/* scenes */
+
+function scene1(){
+
+document.getElementById("card").innerHTML=`
+
+<div class="cat">🐱❤️</div>
+
+<p>This little cat insisted I send this to you.</p>
+
+<button onclick="scene2()">Continue</button>
+
+`
+
+}
+
+function scene2(){
+
+document.getElementById("card").innerHTML=`
+
+<h3>The cat told me something interesting...</h3>
+
+<p>Apparently someone here has a really nice energy.</p>
+
+<button onclick="scene3()">Who?</button>
+
+`
+
+}
+
+function scene3(){
+
+document.getElementById("card").innerHTML=`
+
+<p>Well… according to the cat...</p>
+
+<p>it's the person reading this page right now.</p>
+
+<button onclick="scene4()">That sounds suspicious</button>
+
+`
+
+}
+
+function scene4(){
+
+document.getElementById("card").innerHTML=`
+
+<div class="envelope" onclick="scene5()">💌</div>
+
+<p>There is also a small letter here.</p>
+
+<p>Tap to open it.</p>
+
+`
+
+}
+
+function scene5(){
+
+document.getElementById("card").innerHTML=`
+
+<p>Honestly…</p>
+
+<p>talking with you somehow makes normal moments feel nicer.</p>
+
+<button onclick="scene6()">Continue</button>
+
+`
+
+}
+
+function scene6(){
+
+document.getElementById("card").innerHTML=`
+
+<div class="ringScene">
+
+👦 ➡️ 💍 ➡️ 👧
+
+</div>
+
+<p>Don't worry 😄</p>
+
+<p>This is just a practice animation.</p>
+
+<p>The boy clearly looks nervous though.</p>
+
+<button onclick="scene7()">He does</button>
+
+`
+
+}
+
+function scene7(){
+
+document.getElementById("card").innerHTML=`
+
+<p>Anyway…</p>
+
+<p>I just wanted to make you smile for a minute today.</p>
+
+<p> HoneyBun ❤️.</p>
+
+<p>💕💕💕💕</p>
+
+<p>Just a small reminder that someone enjoys talking to you.</p>
+
+<p> maybe just because I like you </p>
+
+<p>or maybe... something more, Who knows</p>
+
+<p> Have a Good Day, Byeeeeeee💘 </p>
+<br>
+
+`
+
+}
+
+function music(){
+
+let s=document.getElementById("song")
+
+if(s.paused)s.play()
+else s.pause()
+
+}
+
+</script>
+
+</body>
+</html>
